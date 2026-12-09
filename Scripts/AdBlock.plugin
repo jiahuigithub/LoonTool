@@ -28,7 +28,7 @@ DOMAIN,xingjiabijichang.com,节点选择
 
 DOMAIN-KEYWORD,pt.gtk,节点选择
 DOMAIN-KEYWORD,hxpt,DIRECT
-# > 收钱吧 扫码
+# > 收钱吧 扫码（拒绝会导致云闪付扫收钱吧二维码无法确定支付）
 DOMAIN,ads-shopping.shouqianba.com,DIRECT
 
 
@@ -43,9 +43,7 @@ DOMAIN,ads-shopping.shouqianba.com,DIRECT
 # >>>>>>>>>>>>>>> ✅ 2 ✅ <<<<<<<<<<<<<<
 
 
-
 # >>>>>>>>>>>>>>> ✅ 3 ✅ <<<<<<<<<<<<<<
-DOMAIN, ad.mcloud.139.com, REJECT
 
 # >>>>>>>>>>>>>>> ✅ 4 ✅ <<<<<<<<<<<<<<
 
@@ -94,6 +92,8 @@ DOMAIN, tracklog.58.com, REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ H ✅ <<<<<<<<<<<<<<
+# 盒马
+AND, ((URL-REGEX, "^http:\/\/.+\/amdc\/mobileDispatch"), (USER-AGENT, "Hema4iPhone*")), REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ J ✅ <<<<<<<<<<<<<<
@@ -111,6 +111,8 @@ DOMAIN, statics.woozooo.com, REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ M ✅ <<<<<<<<<<<<<<
+# 猫眼
+DOMAIN, catdot.dianping.com, REJECT
 
 # > 美颜相机 去首页和轮播广告
 DOMAIN, adui.tg.meitu.com, REJECT
@@ -137,9 +139,7 @@ DOMAIN-SUFFIX,ads.oppomobile.com, REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ T ✅ <<<<<<<<<<<<<<
-# >  腾讯
-DOMAIN-SUFFIX,news.ssp.qq.com, REJECT
-DOMAIN-SUFFIX,news.l.qq.com, REJECT
+# > 腾讯系
 DOMAIN-SUFFIX,activeqq.3g.qq.com, REJECT
 DOMAIN-SUFFIX,ad.qq.com, REJECT
 DOMAIN-SUFFIX,adping.qq.com, REJECT
@@ -163,79 +163,22 @@ DOMAIN-SUFFIX,adver.qq.com, REJECT
 DOMAIN-SUFFIX,aeventlog.beacon.qq.com, REJECT
 DOMAIN-SUFFIX,analy.qq.com, REJECT
 DOMAIN-SUFFIX,astrategy.beacon.qq.com, REJECT
-DOMAIN-SUFFIX,c.gdt.qq.com, REJECT
-DOMAIN-SUFFIX,c.gj.qq.com, REJECT
-DOMAIN-SUFFIX,canvas.gdt.qq.com, REJECT
-DOMAIN-SUFFIX,d.gdt.qq.com, REJECT
-DOMAIN-SUFFIX,d3g.qq.com, REJECT
-DOMAIN-SUFFIX,download.sj.qq.com, REJECT
-DOMAIN-SUFFIX,dp3.qq.com, REJECT
-DOMAIN-SUFFIX,eventlog.beacon.qq.com, REJECT
-DOMAIN-SUFFIX,game.html5.qq.com, REJECT
-DOMAIN-SUFFIX,ggmmqq.com, REJECT
-DOMAIN-SUFFIX,j.wit.qq.com, REJECT
-DOMAIN-SUFFIX,jqmt.qq.com, REJECT
-DOMAIN-SUFFIX,jrlt.beacon.qq.com, REJECT
-DOMAIN-SUFFIX,jsqmt.qq.com, REJECT
-DOMAIN-SUFFIX,lives.l.qq.com, REJECT
-DOMAIN-SUFFIX,livep.l.qq.com, REJECT
-DOMAIN-SUFFIX,mi.gdt.qq.com, REJECT
-DOMAIN-SUFFIX,livep.l.ott.video.qq.com, REJECT
-DOMAIN-SUFFIX,lives.l.ott.video.qq.com, REJECT
-DOMAIN-SUFFIX,masdk.3g.qq.com, REJECT
-DOMAIN-SUFFIX,mfm.video.qq.com, REJECT
-DOMAIN-SUFFIX,mini2015.qq.com, REJECT
-DOMAIN-SUFFIX,monitor.uu.qq.com, REJECT
-DOMAIN-SUFFIX,mqqad.cs0309.html5.qq.com, REJECT
-DOMAIN-SUFFIX,mqqad.html5.qq.com, REJECT
-DOMAIN-SUFFIX,mqqadr.reader.qq.com, REJECT
-DOMAIN-SUFFIX,nc.gdt.qq.com, REJECT
-DOMAIN-SUFFIX,news.mpush.qq.com, REJECT
-DOMAIN-SUFFIX,news-l.play.ott.video.qq.com, REJECT
-DOMAIN-SUFFIX,novelsns.html5.qq.com, REJECT
-DOMAIN-SUFFIX,oth.update.mdt.qq.com, REJECT
-DOMAIN-SUFFIX,pcbrowser.dd.qq.com, REJECT
-DOMAIN-SUFFIX,pmir.3g.qq.com, REJECT
-DOMAIN-SUFFIX,pvstat.html5.qq.com, REJECT
-DOMAIN-SUFFIX,q.i.gdt.qq.com, REJECT
-DOMAIN-SUFFIX,qqshow2-item.qq.com, REJECT
-DOMAIN-SUFFIX,rm.gdt.qq.com, REJECT
-DOMAIN-SUFFIX,scdown.qq.com, REJECT
-DOMAIN-SUFFIX,setting.snswin.qq.com, REJECT
-DOMAIN-SUFFIX,sngmta.qq.com, REJECT
-DOMAIN-SUFFIX,strategy.beacon.qq.com, REJECT
-DOMAIN-SUFFIX,t.gdt.qq.com, REJECT
-DOMAIN-SUFFIX,t.sj.qq.com, REJECT
-DOMAIN-SUFFIX,ta.qq.com, REJECT
-DOMAIN-SUFFIX,tcss.qq.com, REJECT
-DOMAIN-SUFFIX,tpush.html5.qq.com, REJECT
-DOMAIN-SUFFIX,updatecenter.qq.com, REJECT
-DOMAIN-SUFFIX,video.ureport.push.qq.com, REJECT
-DOMAIN-SUFFIX,video.wap.mpush.qq.com, REJECT
-DOMAIN-SUFFIX,vlive.qqvideo.tc.qq.com, REJECT
-DOMAIN-SUFFIX,wap.mpush.qq.com, REJECT
-DOMAIN-SUFFIX,win.gdt.qq.com, REJECT
-DOMAIN-SUFFIX,ws.sj.qq.com, REJECT
-DOMAIN-SUFFIX,wxsnsdy.tc.qq.com, REJECT
-DOMAIN-SUFFIX,wxsnsdy.video.qq.com, REJECT
-DOMAIN-SUFFIX,adsmind.tc.qq.com, REJECT
-DOMAIN-SUFFIX,pingma.qq.com, REJECT
-DOMAIN-SUFFIX,pingtcss.qq.com, REJECT
-DOMAIN-SUFFIX,tajs.qq.com, REJECT
-DOMAIN-SUFFIX,fusion.qq.com, REJECT
-DOMAIN-SUFFIX,ios.bugly.qq.com, REJECT
-DOMAIN, safebrowsing.urlsec.qq.com, REJECT
-DOMAIN-SUFFIX,oth.str.mdt.qq.com, REJECT
-DOMAIN-SUFFIX,l.qq.com, REJECT
-DOMAIN, adsmind.apdcdn.tc.qq.com, REJECT
-DOMAIN, adsmind.tc.qq.com, REJECT
-DOMAIN, livep.l.t002.ottcn.com, REJECT
-DOMAIN, pgdt.ugdtimg.com, REJECT
-DOMAIN, splashqqlive.gtimg.com, REJECT
-DOMAIN, vv.video.qq.com, REJECT
-DOMAIN, wa.gtimg.com, REJECT
-DOMAIN, wxsnsdy.wxs.qq.com, REJECT
-DOMAIN, wxsmsdy.video.qq.com, REJECT
+DOMAIN-SUFFIX, rp.crasheye.cn, REJECT
+DOMAIN-SUFFIX, cmshow.gtimg.cn, REJECT
+DOMAIN-SUFFIX, discuz.gtimg.cn, REJECT
+DOMAIN-SUFFIX, gu.qlogo.cn, REJECT
+DOMAIN-SUFFIX, py.qlogo.cn, REJECT
+DOMAIN-SUFFIX, py2.qlogo.cn, REJECT
+DOMAIN-SUFFIX, beacon.gtimg.com, REJECT
+DOMAIN-SUFFIX, bla.gtimg.com, REJECT
+DOMAIN-SUFFIX, lb.gtimg.com, REJECT
+DOMAIN-SUFFIX, pgdt.gtimg.com, REJECT
+DOMAIN-SUFFIX, ra.gtimg.com, REJECT
+DOMAIN-SUFFIX, splashqqlive.gtimg.com, REJECT
+DOMAIN-SUFFIX, swa.gtimg.com, REJECT
+DOMAIN-SUFFIX, tui.gtimg.com, REJECT
+DOMAIN-SUFFIX, wa.gtimg.com, REJECT
+DOMAIN-SUFFIX, wb.gtimg.com, REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ U ✅ <<<<<<<<<<<<<<
@@ -243,6 +186,10 @@ DOMAIN, wxsmsdy.video.qq.com, REJECT
 # >>>>>>>>>>>>>>> ✅ V ✅ <<<<<<<<<<<<<<
 
 # >>>>>>>>>>>>>>> ✅ W ✅ <<<<<<<<<<<<<<
+# 微信
+DOMAIN-SUFFIX, wxs.qq.com, REJECT
+DOMAIN, badjs.weixinbridge.com, REJECT
+DOMAIN, dns.weixin.qq.com.cn, REJECT
 
 # >>>>>>>>>>>>>>> ✅ X ✅ <<<<<<<<<<<<<<
 # > 小米
@@ -273,6 +220,9 @@ DOMAIN-SUFFIX, api.wxcjgg.cn, REJECT
 DOMAIN-SUFFIX, shunchangzhixing.com, REJECT
 IP-CIDR, 114.132.165.205/32, REJECT, no-resolve
 
+# > 携程
+DOMAIN,ma-adx.ctrip.com,REJECT
+
 # >>>>>>>>>>>>>>> ✅ Y ✅ <<<<<<<<<<<<<<
 # > 云闪付
 DOMAIN, ads.95516.com, REJECT
@@ -284,6 +234,19 @@ DOMAIN, tysdk.95516.com, REJECT
 DOMAIN, ads.cup.com.cn, REJECT
 
 # >>>>>>>>>>>>>>> ✅ Z ✅ <<<<<<<<<<<<<<
+# > 中国电信
+DOMAIN, ad.21cn.com, REJECT
+DOMAIN, ad.k.21cn.com, REJECT
+DOMAIN, admarket.21cn.com, REJECT
+DOMAIN, adshows.21cn.com, REJECT
+IP-CIDR, 122.229.8.47/32, REJECT, no-resolve
+IP-CIDR, 122.229.29.89/32, REJECT, no-resolve
+
+# > 中国联通
+DOMAIN-SUFFIX,m1.ad.10010.com, REJECT
+
+# > 中国移动
+IP-CIDR, 120.240.95.37/32, REJECT, no-resolve
 
 
 # ======= REGEX ======= #
@@ -467,6 +430,9 @@ request if ${url} ~= /^https?:\/\/api\.sogaha\.cn\/ssp\/ad\/get\?ip/i then rejec
 # ======= V ======= #
 
 # ======= W ======= #
+# > 微信公众号去广告
+# hostname = mp.weixin.qq.com
+request if ${url} ~= /^https:\/\/mp\.weixin\.qq\.com\/mp\/(?:cps_product_info|getappmsgad|getbizbanner|jsmonitor|masonryfeed|relatedarticle|relatedsearchword)/i then reject_dict(200)
 
 # ======= X ======= #
 # > 小兔充充
@@ -482,14 +448,9 @@ request if ${url} ~= /^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/bottom_b
 request if ${url} ~= /^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/new_banner\?/i then reject(404)
 
 # > 携程
-# hostname = m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com
-# 更新弹窗 APP降级8.40.0版本搭配去开屏广告规则，目前没有出现MITM失败等其他问题 如开启可自行添加主机名 m.ctrip.com
-# ^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/[0-9]{5}\/json\/getTimeZoneServerIpList\?__gw_os=IOS reject-200
-# 开屏去广告
-# ^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif reject
-# 8.47.0以上版本会有部分图片加载不出来
-# ^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/json\/tripAds reject-200
-# ^https?:\/\/mbd\.baidu\.com\/newspage\/api\/getmobads\?page\=landingshare reject
+# hostname = m.ctrip.com
+request if ${url} ~= /^https:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/(?:(?:json|scjson)\/)?tripAds(?:[\/?]|$)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/json\/getAdsList(?:[\/?]|$)/i then reject(200)
 
 # ======= Y ======= #
 # > 云闪付
@@ -518,6 +479,25 @@ request if ${url} ~= /^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/new_bann
 ^https?:\/\/cloud\.189\.cn\/include\/splash\/ reject
 ^https?:\/\/zt-app\.go189\.cn\/zt-app\/welcome\/.*?Animation reject-img
 
+
+# > 中国联通
+# hostname = m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn
+request if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startadv)/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd)/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/[^(apple|10010)]+\.(com|cn)\/(a|A)d(s|v)?(\/|\.js)/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/m1\.ad\.10010\.com\/noticeMag\/images\/imageUpload\/2\d{3}/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer=/i then reject_img(200)
+
+
+# > 中国移动
+# hostname = client.app.coc.10086.cn, app.10086.cn
+request if ${url} ~= /^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit/i then reject(200)
+request if ${url} ~= /^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverList/i then reject(404)
+# 多个悬浮窗
+request if ${url} ~= /^https?:\/\/(client\.app\.coc|app)\.10086\.cn\/biz-orange\/DN\/emotionMarket/i then reject(404)
+
+
 [Script]
 # >>>>>>>>>>>>>>> ✅ D ✅ <<<<<<<<<<<<<<
 # 动卡空间 hostname = ump.szcdn.creditcard.ecitic.com
@@ -528,10 +508,15 @@ response if ${url} ~= /^https?:\/\/ump.szcdn.creditcard.ecitic.com\/ump\/img\/.+
 # > 买单吧
 http-response ^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/rcg\/index\.html\?callbackurl=rcg\/index\.html&orclogin=1& script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mdb.js, requires-body=true, timeout=60, tag=买单吧, enable=true
 
+# >>>>>>>>>>>>>>> ✅ W ✅ <<<<<<<<<<<<<<
+# > 微信外部链接
+# hostname = weixin110.qq.com, security.wechat.com
+response if ${url} ~= /^https\:\/\/(weixin110\.qq|security.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?/i then script("https://rucu6.pages.dev/Scripts/wechat.js") with tag="微信外部链接解锁", requires_body=true
+
 # >>>>>>>>>>>>>>> ✅ X ✅ <<<<<<<<<<<<<<
 # > 小兔充充
 http-response ^https?:\/\/mapi\.xiaotucc\.com\/(mall\/main|main_page\/index\/getActivity) script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/xiaotucc.js, requires-body=true, timeout=60, tag=小兔充充, enable=true
 
 
 [Mitm]
-hostname = gab.122.gov.cn, v.icbc.com.cn, acs.m.taobao.com, gw.alicdn.com, *.cmvideo.cn, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com, ad.xiaotucc.com, mapi.xiaotucc.com, xxyx-client-api.xiaoxiaoyouxuan.com, statistic.live.126.net, wallet.95516.com, api-ad.kajicam.com, image1.ccb.com, yunbusiness.ccb.com, g.alicdn.com, waimai-guide.ele.me, api.sogaha.cn, download1.bankcomm.com, res.hongyibo.com.cn, app.peopleapp.com, b2baifanfan.baidu.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, static.psbc.com, mcc.psbc.com, s3gw.cmbimg.com, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, cloud.189.cn, zt-app.go189.cn, m.360buyimg.com, api.sogaha.cn, api.dingdingzn.com, ump.szcdn.creditcard.ecitic.com
+hostname = gab.122.gov.cn, v.icbc.com.cn, acs.m.taobao.com, gw.alicdn.com, *.cmvideo.cn, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com, mp.weixin.qq.com, ad.xiaotucc.com, mapi.xiaotucc.com, xxyx-client-api.xiaoxiaoyouxuan.com, statistic.live.126.net, m.ctrip.com, wallet.95516.com, api-ad.kajicam.com, image1.ccb.com, yunbusiness.ccb.com, g.alicdn.com, waimai-guide.ele.me, api.sogaha.cn, download1.bankcomm.com, res.hongyibo.com.cn, app.peopleapp.com, b2baifanfan.baidu.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, static.psbc.com, mcc.psbc.com, s3gw.cmbimg.com, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, cloud.189.cn, zt-app.go189.cn, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, client.app.coc.10086.cn, app.10086.cn, m.360buyimg.com, api.sogaha.cn, api.dingdingzn.com, ump.szcdn.creditcard.ecitic.com, weixin110.qq.com, security.wechat.com
