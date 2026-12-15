@@ -105,7 +105,10 @@ http-response ^https:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/[a-zA-Z]+Login(?:$|\
 # 周成芝小程序签到获取Cookie hostname = pos.meituan.com
 http-response ^https:\/\/pos\.meituan\.com\/api\/v1\/crm\/frontend\/campaign\/sign-in\/records-and-incentives(?:\?|$) script-path=https://raw.githubusercontent.com/rational-stars/Loon-Plugin/main/zhouchengzhi/zhouchengzhi.js,tag=周成芝更新凭证,requires-body=true,binary-body-mode=false,timeout=10,enable=true
 
+# 锅圈食汇 获取Cookie hostname = apigw.zzgqsh.com
+http-request ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/GQSH.js, requires-body=false, tag=锅圈凭证捕获, enable=true
+
 
 [MITM]
-hostname = *.amap.com, mall.meituan.com, sweixin.hisense.com, auth.aliyundrive.com, youhui.95516.com, app.bilibili.com, h5.youzan.com, api.m.jd.com, api.hellobike.com, mxsa.mxbc.net, tm-web.pin-dao.cn, popvip.paquapp.com, bbs-api.iqoo.com, xiaodian.miyatech.com, act.you.163.com, ys.shajixueyuan.com, xapi.weimob.com, qiehuang-apig.xiaoyisz.com, plugin.szzbmy.com, mc.kukahome.com, momclub.feihe.com, openapp.fmy90.com, mcs-mimp-web.sf-express.com, api.dingdingzn.com, memberapi.ai.ipaiyun.cn, mc.kukahome.com, maicai.api.ddxq.mobi, apapia-sqk-weblogic.manmanbuy.com, personal-act.wps.cn, m.ctrip.com
+hostname = *.amap.com, mall.meituan.com, sweixin.hisense.com, auth.aliyundrive.com, youhui.95516.com, app.bilibili.com, h5.youzan.com, api.m.jd.com, api.hellobike.com, mxsa.mxbc.net, tm-web.pin-dao.cn, popvip.paquapp.com, bbs-api.iqoo.com, xiaodian.miyatech.com, act.you.163.com, ys.shajixueyuan.com, xapi.weimob.com, qiehuang-apig.xiaoyisz.com, plugin.szzbmy.com, mc.kukahome.com, momclub.feihe.com, openapp.fmy90.com, mcs-mimp-web.sf-express.com, api.dingdingzn.com, memberapi.ai.ipaiyun.cn, mc.kukahome.com, maicai.api.ddxq.mobi, apapia-sqk-weblogic.manmanbuy.com, personal-act.wps.cn, m.ctrip.com, apigw.zzgqsh.com
 
