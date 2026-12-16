@@ -131,6 +131,8 @@ DOMAIN-KEYWORD, adv.ccb.com, REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ K ✅ <<<<<<<<<<<<<<
+# KFC 动态广告域名 - 直接拒绝
+DOMAIN, dynamicad.kfc.com.cn, REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ L ✅ <<<<<<<<<<<<<<
@@ -417,7 +419,17 @@ request if ${url} ~= /^https?:\/\/api\.sogaha\.cn\/ssp\/ad\/get\?ip/i then rejec
 
 
 
-# ======= K ======= #
+# >>>>>>>>>>>>>>> ✅ K ✅ <<<<<<<<<<<<<<
+# KFC 肯德基去广告 
+# homepage = https://github.com/BruceWae/my-adblock-rules
+# hostname = abplatform.yumchina.com, dynamicad.kfc.com.cn, res.kfc.com.cn
+# KFC 广告路由接口 - 返回空广告数据
+^https?:\/\/abplatform\.yumchina\.com\/abtestplatform\/api\/abtest\/kfc\/adRouter mock-response-body data-type=json body={"data":{"aiAd":{},"commonAd":{},"composeAd":[],"personnalAd":{}},"errCode":0,"errorCode":"0"}
+# KFC AI智能弹窗广告
+^https?:\/\/dynamicad\.kfc\.com\.cn\/api\/app5\/homepage\/ai\/popup mock-response-body data-type=json body={"body":{"data":{"list":[]},"abType":"popup"},"error":null,"errorCode":null}
+# KFC 开屏/闪屏广告素材
+^https?:\/\/res\.kfc\.com\.cn\/.*splash reject
+^https?:\/\/res\.kfc\.com\.cn\/.*ad\/ reject
 
 # ======= L ======= #
 
@@ -434,6 +446,13 @@ request if ${url} ~= /^https?:\/\/api\.sogaha\.cn\/ssp\/ad\/get\?ip/i then rejec
 ^https?:\/\/ggic\d?\.cmvideo\.cn\/ad\/ reject-200
 ^https?:\/\/ggx\.cmvideo\.cn\/request\/ reject-200
 ^https?:\/\/.+?\/cdn-adn\/ reject-200
+
+# 麦当劳去广告
+# hostname = api.mcd.cn
+# 麦当劳开屏广告 + 弹窗广告（合并规则）
+^https?:\/\/api\.mcd\.cn\/bff\/portal\/(home\/splash|richpop) reject-200
+# 麦当劳首页热门活动广告
+^https?:\/\/api\.mcd\.cn\/bff\/portal\/home\/hotActivity reject-dict
 
 
 # ======= N ======= #
@@ -620,4 +639,4 @@ http-response ^https?:\/\/mapi\.xiaotucc\.com\/(mall\/main|main_page\/index\/get
 
 
 [Mitm]
-hostname = gab.122.gov.cn, v.icbc.com.cn, acs.m.taobao.com, gw.alicdn.com, *.cmvideo.cn, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com, support.you.163.com, mp.weixin.qq.com, webchatapp.fcbox.com, orders.kfc.com.cn, dynamicad.kfc.com.cn, res.kfc.com.cn, api.mcd.cn, 3pp.starbucks.com.cn, mxsa.mxbc.net, htwkop.xiaojukeji.com, mcs-mimp-web.sf-express.com, ucmp.sf-express.com, ad.xiaotucc.com, mapi.xiaotucc.com, xxyx-client-api.xiaoxiaoyouxuan.com, statistic.live.126.net, m.ctrip.com, wallet.95516.com, api-ad.kajicam.com, image1.ccb.com, yunbusiness.ccb.com, g.alicdn.com, waimai-guide.ele.me, api.sogaha.cn, download1.bankcomm.com,  res.hongyibo.com.cn, api.hellobike.com, app.peopleapp.com, b2baifanfan.baidu.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, static.psbc.com, mcc.psbc.com, s3gw.cmbimg.com, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, cloud.189.cn, zt-app.go189.cn, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, client.app.coc.10086.cn, app.10086.cn, m.360buyimg.com, api.sogaha.cn, api.dingdingzn.com, ump.szcdn.creditcard.ecitic.com, weixin110.qq.com, security.wechat.com
+hostname = gab.122.gov.cn, v.icbc.com.cn, acs.m.taobao.com, gw.alicdn.com, *.cmvideo.cn, api.mcd.cn, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com, support.you.163.com, mp.weixin.qq.com, webchatapp.fcbox.com, orders.kfc.com.cn, dynamicad.kfc.com.cn, res.kfc.com.cn, api.mcd.cn, 3pp.starbucks.com.cn, mxsa.mxbc.net, htwkop.xiaojukeji.com, mcs-mimp-web.sf-express.com, ucmp.sf-express.com, ad.xiaotucc.com, mapi.xiaotucc.com, xxyx-client-api.xiaoxiaoyouxuan.com, statistic.live.126.net, m.ctrip.com, wallet.95516.com, api-ad.kajicam.com, image1.ccb.com, yunbusiness.ccb.com, g.alicdn.com, waimai-guide.ele.me, api.sogaha.cn, download1.bankcomm.com, abplatform.yumchina.com, dynamicad.kfc.com.cn, res.kfc.com.cn,  res.hongyibo.com.cn, api.hellobike.com, app.peopleapp.com, b2baifanfan.baidu.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, static.psbc.com, mcc.psbc.com, s3gw.cmbimg.com, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, cloud.189.cn, zt-app.go189.cn, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, client.app.coc.10086.cn, app.10086.cn, m.360buyimg.com, api.sogaha.cn, api.dingdingzn.com, ump.szcdn.creditcard.ecitic.com, weixin110.qq.com, security.wechat.com
