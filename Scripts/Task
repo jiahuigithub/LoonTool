@@ -9,7 +9,7 @@
 
 [Script]
 # 高德打车签到
-cron "2 0 * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js") with tag="高德地图签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/amap.png"
+cron "2 0 * * *" then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/amap.js") with tag="高德地图签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/amap.png"
 
 # 美团买菜
 cron "3 6,8,11 * * *" script-path=https://raw.githubusercontent.com/JoJoJotarou/myScript/master/script/meituan/mall.meituan.mallcoin.task.js, timeout=300, enabled=false, tag=美团买菜币, img-url=https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/meituan/maicai.png
@@ -37,13 +37,14 @@ cron "41 7 * * *" script-path=https://raw.githubusercontent.com/ClydeTime/BiliBi
 cron "31 0,8 * * *" script-path=https://gist.githubusercontent.com/Sliverkiss/585daf69a0a6c7243db8993f5394a124/raw/youzan.js, timeout=300, enabled=true, tag=Sakura Checkbox
 
 # 哈喽单车获取奖励金
-cron "21 0 0 * * *" script-path=https://gist.githubusercontent.com/Sliverkiss/4e0081f7b18a2cea9dbdf13545e60885/raw/d53857028ced29aed98affb5d4a602b2a8bf94cf/hldc.js, timeout=300, enabled=true, tag=哈啰单车奖励金签到, img-url=https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/icon/Hldc.png
+cron "21 0 0 * * *" script-path=https://gist.githubusercontent.com/Sliverkiss/4e0081f7b18a2cea9dbdf13545e60885/raw/d53857028ced29aed98affb5d4a602b2a8bf94cf/hldc.js, timeout=300, enabled=false, tag=哈啰单车奖励金签到, img-url=https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/icon/Hldc.png
+cron "0-59/5 * * * *" then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hellobike.js") with tag="哈啰签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
 
 # 泡泡玛特
 cron "0 6 * * *" script-path=https://gist.githubusercontent.com/Sliverkiss/3e1fe82fa18dbcff9b2ae7fdad7596a6/raw/ppmt.js, tag=泡泡玛特, img-url=https://raw.githubusercontent.com/sliverkiss/QuantumultX/main/icon/ppmt.png, enabled=true
 
 # 顺丰速运
-cron "45 8 * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js") with tag="顺丰速运签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png"
+cron "45 8 * * *" then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/sfexpress.js") with tag="顺丰速运签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png"
 
 # 奶茶多合一
 # cron "5 0 * * *" script-path=https://gist.githubusercontent.com/Sliverkiss/8b4f5487e0f28786c7dec9c7484dcd5e/raw/teaMilk.js, timeout=60, tag=奶茶多合一

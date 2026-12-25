@@ -2,7 +2,7 @@
 /*
 @Name：一点点奶茶签到（Loon 版）
 @Author：TG@ZenMoFiShi（原 QX 脚本）；Loon 适配：$httpClient / $persistentStore / $notification
-@Version：1.0.0-loon
+@Version：1.0.3-loon（通知直接调用 Loon 原生 $notification.post(title, subtitle, content)）
 @Desc：一点点奶茶（alittleTea+）小程序每日签到与连签天数奖励核对、自动补签（仅消耗已有次数、不自动下单）、订阅保持50积分领取与分享积分任务（周上限100积分），自动获取并用 openid+unionid 自动刷新 CK（打开小程序我的/签到页一次即可捕获）
 
 ================ Loon 插件（另存为 .plugin / .lpx，Loon 3.5.1(983)+ 新语法）================
@@ -10,15 +10,15 @@
 #!desc = 一点点奶茶（alittleTea+）每日签到、连签奖励核对、自动补签、订阅50积分、分享积分任务；打开小程序「我的/签到」页一次自动抓取 CK
 
 [Script]
-request if ${url} ~= /^https:\/\/crmapi\.alittle-group\.cn\// then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/alittle_sign.js") with tag="一点点奶茶抓CK", requires_body=true
-cron "38 8 * * *" then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/alittle_sign.js") with tag="一点点奶茶签到", timeout=300
+request if ${url} ~= /^https:\/\/crmapi\.alittle-group\.cn\// then script("alittle_sign_loon.js") with tag="一点点奶茶抓CK", requires_body=true
+cron "38 8 * * *" then script("alittle_sign_loon.js") with tag="一点点奶茶签到", timeout=300
 
 [Mitm]
 hostname = crmapi.alittle-group.cn
 
 （旧版 Loon < 3.5.1(983) 把上面 [Script] 两行换成：
-http-request ^https:\/\/crmapi\.alittle-group\.cn\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/alittle_sign.js, requires-body=true, timeout=20, tag=一点点奶茶抓CK
-cron "38 8 * * *" script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/alittle_sign.js, timeout=300, tag=一点点奶茶签到, enabled=true ）
+http-request ^https:\/\/crmapi\.alittle-group\.cn\/ script-path=alittle_sign_loon.js, requires-body=true, timeout=20, tag=一点点奶茶抓CK
+cron "38 8 * * *" script-path=alittle_sign_loon.js, timeout=300, tag=一点点奶茶签到, enabled=true ）
 =====================================================================================
 */
 
@@ -65,6 +65,7 @@ function alMd5(str) {
     var M = [], j;
     for (j = 0; j < 16; j++) {
       var p = off + j * 4;
+
       M[j] = (bytes[p] | (bytes[p + 1] << 8) | (bytes[p + 2] << 16) | (bytes[p + 3] << 24)) >>> 0;
     }
     var A = a0, B = b0, C = c0, D = d0;
@@ -105,14 +106,6 @@ function alGet(key, def) {
 
 function alSet(key, val) {
   try { $persistentStore.write(JSON.stringify(val), key); } catch (e) {}
-}
-
-// ===== Loon API 适配：$notify -> $notification.post =====
-function alNotify(title, subtitle, body) {
-  try {
-    if (typeof $notification !== "undefined" && $notification.post) $notification.post(String(title || ""), String(subtitle || ""), String(body || ""));
-    else if (typeof $notify !== "undefined") $notify(title, subtitle, body);
-  } catch (e) {}
 }
 
 function alHeader(h, name) {
@@ -227,7 +220,7 @@ function alCapture() {
     if (changed && now - (st.lastCapNotify || 0) > 60000) {
       st.lastCapNotify = now;
       alSet(AL_STATE, st);
-      alNotify(AL_NAME, "CK 已获取", "登录凭证已自动保存，支持 token 失效自动刷新");
+      $notification.post(AL_NAME, "CK 已获取", "登录凭证已自动保存，支持 token 失效自动刷新");
     }
     console.log("[" + AL_NAME + "] 捕获检查 token长度=" + (auth.token || "").length + " openid=" + (auth.openid ? "有" : "无") + " unionid=" + (auth.unionid ? "有" : "无"));
   } catch (e) {
@@ -626,7 +619,7 @@ function alMain() {
   var lines = [];
 
   if (!auth.token && !(auth.openid && auth.unionid)) {
-    alNotify(AL_NAME, "未获取到 CK", "请确认已加载重写并开启 MitM，打开「1点点 alittleTea+」小程序进入我的页面后再运行");
+    $notification.post(AL_NAME, "未获取到 CK", "请确认已加载重写并开启 MitM，打开「1点点 alittleTea+」小程序进入我的页面后再运行");
     finish();
     return;
   }
@@ -636,18 +629,18 @@ function alMain() {
 
   pre.then(function (r) {
     if (!r.ok && !c.ctx.token) {
-      alNotify(AL_NAME, "CK 失效且刷新失败", r.errMsg || "请重新打开「1点点 alittleTea+」小程序更新 CK");
+      $notification.post(AL_NAME, "CK 失效且刷新失败", r.errMsg || "请重新打开「1点点 alittleTea+」小程序更新 CK");
       finish();
       return null;
     }
     return c.detail().then(function (d0) {
       if (!d0.ok) {
-        alNotify(AL_NAME, "登录态校验失败", (d0.errMsg || "无效的token") + "；请打开一次「1点点 alittleTea+」小程序刷新 CK");
+        $notification.post(AL_NAME, "登录态校验失败", (d0.errMsg || "无效的token") + "；请打开一次「1点点 alittleTea+」小程序刷新 CK");
         finish();
         return null;
       }
       if (Number(c.ctx.auth.isMember) === 2) {
-        alNotify(AL_NAME, "非正式会员", "账号尚未开通一点点会员，请先在小程序完成入会");
+        $notification.post(AL_NAME, "非正式会员", "账号尚未开通一点点会员，请先在小程序完成入会");
         finish();
         return null;
       }
@@ -668,14 +661,16 @@ function alMain() {
         } else if (fin && typeof fin.bonus === "number") {
           lines.push("当前积分：" + fin.bonus);
         }
-        alNotify(AL_NAME + " · " + tag, lines[0] ? lines[0].replace(/^签到：/, "") : "执行完成", lines.join("\n"));
+        var report = lines.join("\n");
+        $notification.post(AL_NAME + " · " + tag, lines[0] ? lines[0].replace(/^签到：/, "") : "执行完成", report);
         console.log("[" + AL_NAME + "] 完成 " + lines.join(" | ").slice(0, 300));
         alSet(AL_STATE, Object.assign(alGet(AL_STATE, {}) || {}, { lastRun: Date.now(), lastLines: lines }));
         finish();
       });
     });
   }).catch(function (e) {
-    alNotify(AL_NAME, "脚本异常", String((e && e.message) || e).slice(0, 100));
+    var errTxt = String((e && e.message) || e).slice(0, 100);
+    $notification.post(AL_NAME, "脚本异常", errTxt);
     finish();
   });
 }
@@ -689,7 +684,7 @@ function alMain() {
     if (typeof $response !== "undefined" || (typeof $request !== "undefined" && $request)) {
       try { $done({}); } catch (e2) {}
     } else {
-      try { alNotify(AL_NAME, "运行异常", String(e)); $done(); } catch (e3) {}
+      try { $notification.post(AL_NAME, "运行异常", String(e)); $done(); } catch (e3) {}
     }
   }
 })();
