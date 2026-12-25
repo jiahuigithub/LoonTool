@@ -4,9 +4,9 @@
  * 抓取:打开顺丰速运 App →「我的」→ 点会员/积分入口,自动抓登录凭据
  * 签到:cron 每日签到,完成可自动完成的积分任务并领取积分
  *
- * 多账号:sfexpress_data 用 JSON 数组只保存各账号的 token(如 ["token1","token2"]),
- *         抓新号自动追加、同 token 不重复写入;兼容旧版整条请求格式并自动迁移
- * 只持久化 sfexpress_data 一个键,且里面只有 token;不保存请求头/请求体/签到状态/通知明细等任何其他数据
+ * 多账号:sfexpress_data 用 @ 分隔保存多条抓包凭据(每条仍是 App 原始请求的 {url, headers, body}),
+ *         抓新号自动追加、同 token 原地更新;旧版单账号的整条请求 JSON 直接兼容
+ * 只持久化 sfexpress_data 一个键,不保存签到状态/通知明细/抓取时间/调试开关等其他数据
  *
  * @Author: MaYIHEI <https://github.com/MaYIHEI/paperclip>
  * @Channel: Telegram 频道 https://t.me/mayihei
@@ -61,12 +61,10 @@ let runResult = null;
 const CHECKIN_RUN = typeof $request !== "undefined" && /^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
 if (CHECKIN_RUN) { const end = $.done.bind($); $.done = () => end({ response: { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify(runResult || {}) } }); }
 
-const SCRIPT_VERSION = "2026-12-25.multi.4-token"; // 改一次 +1,确认拉到最新版
+const SCRIPT_VERSION = "2026-12-25.multi.5"; // 改一次 +1,确认拉到最新版
 $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
 
 const CK_KEY = "sfexpress_data"; // 唯一持久化的键
-const APP_URL = "https://ccsp-egmas.sf-express.com/cx-app-member/member/app/user/universalSign";
-const APP_BODY = JSON.stringify({ name: "mcs-mimp-web.sf-express.com" });
 const WEB = "https://mcs-mimp-web.sf-express.com";
 const API = `${WEB}/mcs-mimp/commonPost/~memberNonactivity~`;
 const SIGN_TOKEN = "wwesldfs29aniversaryvdld29";
@@ -87,7 +85,7 @@ if (typeof $request !== "undefined" && !CHECKIN_RUN) {
 }
 
 // ─── 抓 Cookie ───────────────────────────────────────────────────────────────
-// 只保存 App 换取会员页登录态用的 token,签到时用固定请求模板重放,换出当天的网页登录态
+// 保存 App 换取会员页登录态的整条请求,签到时原样重放,换出当天的网页登录态
 function getCookie() {
     $.log(`[INFO] 抓取钩子触发 ${$request.url}`);
     const body = parseJSON($request.body);
@@ -96,46 +94,50 @@ function getCookie() {
         $.log(`[INFO] 不是会员页的登录请求(${body && body.name}),跳过`);
         return;
     }
-    const reqHeaders = $request.headers || {};
-    const tokenKey = Object.keys(reqHeaders).find((k) => k.toLowerCase() === "token");
-    const token = tokenKey ? String(reqHeaders[tokenKey] || "").trim() : "";
-    if (!token) {
+    const headers = {};
+    for (const k of Object.keys($request.headers || {})) {
+        const lk = k.toLowerCase();
+        if (["cookie", "content-length", "host", "connection", "accept-encoding"].includes(lk)) continue;
+        headers[lk] = $request.headers[k];
+    }
+    if (!headers.token) {
         $.log("[WARN] 请求头没有 token,跳过");
         return;
     }
-    const { tokens, legacy } = loadTokens();
-    if (legacy) saveTokens(tokens); // 旧版整条请求只迁出 token,其余字段丢弃
+    const ck = { url: $request.url, headers, body: $request.body };
+    const list = loadCKs();
 
     // 打开会员页会连发几次,登录 token 没变就不重复通知
-    const idx = tokens.indexOf(token);
+    const idx = list.findIndex((x) => x.headers && x.headers.token === headers.token);
     if (idx >= 0) {
-        $.log(`[INFO] 第 ${idx + 1} 个账号 token 未变化,不重复写入`);
+        list[idx] = ck; // 原地更新为最新抓到的整条请求
+        saveCKs(list);
+        $.log(`[INFO] 第 ${idx + 1} 个账号 Cookie 未变化,已更新为最新请求`);
         return;
     }
 
-    // 新账号:token 追加到列表末尾
-    tokens.push(token);
-    saveTokens(tokens);
-    $.msg($.name, "✅ 顺丰速运 Cookie 获取成功", `${tokens.length > 1 ? `账号${tokens.length} · ` : ""}token: ${mask(token)}`);
+    // 新账号:整条请求追加到 @ 列表末尾
+    list.push(ck);
+    saveCKs(list);
+    $.msg($.name, "✅ 顺丰速运 Cookie 获取成功", `${list.length > 1 ? `账号${list.length} · ` : ""}token: ${mask(headers.token)}`);
 }
 
 // ─── 签到 ────────────────────────────────────────────────────────────────────
 async function main() {
-    const { tokens, legacy } = loadTokens();
-    if (!tokens.length) {
+    const cks = loadCKs();
+    if (!cks.length) {
         runResult = { v: 1, t: Date.now(), name: $.name, s: "none", msg: "未抓取 Cookie" };
         $.msg($.name, "🚫 缺少 Cookie", "请先开启重写规则，打开顺丰速运 App →「我的」→ 点会员/积分入口");
         return;
     }
-    if (legacy) saveTokens(tokens); // 旧版整条请求只保留 token
-    const multi = tokens.length > 1;
-    $.log(`[INFO] 共 ${tokens.length} 个账号`);
+    const multi = cks.length > 1;
+    $.log(`[INFO] 共 ${cks.length} 个账号`);
 
     const results = [];
-    for (let i = 0; i < tokens.length; i++) {
+    for (let i = 0; i < cks.length; i++) {
         let r;
         try {
-            r = await runAccount(tokens[i], i, multi);
+            r = await runAccount(cks[i], i, multi);
         } catch (e) {
             const tag = multi ? `账号${i + 1}` : "";
             const msg = String(e);
@@ -155,8 +157,8 @@ async function main() {
     if (assets.length) runResult.asset = assets.join(" · ");
 }
 
-// 单个账号:用 token 换登录态 → 签到 → 积分任务 → 查余额。返回本次结果,通知/汇总由 main 统一处理
-async function runAccount(token, index, multi) {
+// 单个账号:重放整条 App 请求换登录态 → 签到 → 积分任务 → 查余额。返回本次结果,通知/汇总由 main 统一处理
+async function runAccount(ck, index, multi) {
     let tag = multi ? `账号${index + 1}` : "";
     const res = { tag, status: "ok", msg: "", asset: "" };
     const lines = [];
@@ -169,8 +171,8 @@ async function runAccount(token, index, multi) {
         return res;
     };
 
-    // 1. 用 token 重放 App 请求,换会员页登录态
-    const loginRes = await login(token);
+    // 1. 原样重放抓到的 App 请求,换会员页登录态
+    const loginRes = await login(ck);
     if (!loginRes.cookie) {
         res.status = loginRes.status;
         res.msg = loginRes.msg;
@@ -233,14 +235,9 @@ async function runAccount(token, index, multi) {
     return res;
 }
 
-// 用 token 调 App 换 sign,再用 sign 换会员页登录 Cookie;失败时返回 { status, msg, title, body },成功返回 { cookie }
-async function login(token) {
-    const headers = {
-        "content-type": "application/json;charset=UTF-8",
-        "accept": "application/json, text/plain, */*",
-        "token": token,
-    };
-    const r = await request("POST", APP_URL, headers, APP_BODY);
+// 原样重放 App 请求拿 sign,再用 sign 换会员页登录 Cookie;失败时返回 { status, msg, title, body },成功返回 { cookie }
+async function login(ck) {
+    const r = await request("POST", ck.url, ck.headers, ck.body);
     if (!r) return { status: "fail", msg: "登录请求无响应", title: "❌ 网络无响应" };
     const sign = r.json && r.json.success && r.json.obj && r.json.obj.sign;
     if (!sign) {
@@ -258,10 +255,10 @@ async function login(token) {
     return { cookie };
 }
 
-// ─── 多账号 token 存储 ───────────────────────────────────────────────────────
-// 新格式:JSON 字符串数组,如 ["token1","token2"],只含 token,不存任何请求头/请求体
-// 旧版兼容:曾经是 JSON.stringify(ck1)@JSON.stringify(ck2)@...,按花括号深度切分
-function splitLegacy(raw) {
+// ─── 多账号 CK 存储 ──────────────────────────────────────────────────────────
+// 格式与旧版单账号一致:每个账号存一条 App 抓包请求 JSON.stringify({url,headers,body});
+// 多账号用 @ 连接:JSON.stringify(ck1)@JSON.stringify(ck2)@...;按花括号深度切分,JSON 字符串里的 @ 不会误切
+function splitCK(raw) {
     raw = String(raw || "").trim();
     if (!raw) return [];
     const parts = [];
@@ -286,45 +283,24 @@ function splitLegacy(raw) {
     return parts.map((s) => s.trim()).filter(Boolean);
 }
 
-// 读取全部 token;兼容旧版整条请求(只取出 headers.token),也接受直接粘贴的单个 token
-function loadTokens() {
+// 读取全部账号凭据;旧版单账号直接存一个 JSON 对象,天然兼容
+function loadCKs() {
     const raw = String($.getdata(CK_KEY) || "").trim();
-    const out = [], seen = new Set();
-    const add = (t) => {
-        t = String(t || "").trim();
-        if (t && !seen.has(t)) { seen.add(t); out.push(t); }
-    };
-    if (!raw) return { tokens: [], legacy: false };
-    let legacy = false;
     if (raw[0] === "[") {
-        const arr = parseJSON(raw);
-        if (Array.isArray(arr)) {
-            for (const x of arr) {
-                if (typeof x === "string") add(x);
-                else if (x && x.headers && x.headers.token) { add(x.headers.token); legacy = true; }
-                else $.log("[WARN] sfexpress_data 里有一条不是 token 的记录,已跳过");
-            }
-        } else {
-            $.log("[WARN] sfexpress_data 不是有效的 token 列表,已跳过");
-        }
-    } else if (raw[0] === "{") {
-        // 旧版整条请求:单账号一个 JSON 对象,多账号用 @ 连接多个 JSON 对象
-        legacy = true;
-        for (const part of splitLegacy(raw)) {
-            const ck = parseJSON(part);
-            const t = ck && ck.headers && ck.headers.token;
-            if (typeof t === "string" && t.trim()) add(t);
-            else $.log("[WARN] sfexpress_data 里有一条旧记录无法解析出 token,已跳过");
-        }
-    } else {
-        // 纯 token 字符串(单个账号直接粘贴)
-        add(raw);
+        $.log("[WARN] sfexpress_data 里是之前误存的 token 列表,缺少原始请求头/请求体,无法重放;请重新打开 App 会员页抓取");
+        return [];
     }
-    return { tokens: out, legacy };
+    const out = [];
+    for (const part of splitCK(raw)) {
+        const ck = parseJSON(part);
+        if (ck && ck.url && ck.headers && ck.headers.token) out.push(ck);
+        else $.log("[WARN] sfexpress_data 里有一条无法解析的 Cookie,已跳过");
+    }
+    return out;
 }
 
-function saveTokens(tokens) {
-    $.setdata(JSON.stringify([...new Set(tokens)]), CK_KEY);
+function saveCKs(list) {
+    $.setdata(list.map((ck) => JSON.stringify(ck)).join("@"), CK_KEY);
 }
 
 // ─── 工具函数 ─────────────────────────────────────────────────────────────────
