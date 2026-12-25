@@ -631,7 +631,7 @@ request if ${url} ~= /^https?:\/\/(client\.app\.coc|app)\.10086\.cn\/biz-orange\
 [Script]
 # >>>>>>>>>>>>>>> ✅ D ✅ <<<<<<<<<<<<<<
 # 动卡空间 hostname = ump.szcdn.creditcard.ecitic.com
-response if ${url} ~= /^https?:\/\/ump.szcdn.creditcard.ecitic.com\/ump\/img\/.+/i then script("https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/dongkakongjian.js") with tag="动卡空间开屏广告", requires_body=true, binary_body_mode=true
+response if ${url} ~= /^https?:\/\/ump.szcdn.creditcard.ecitic.com\/ump\/img\/.+/i then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/dongkakongjian.js") with tag="动卡空间开屏广告", requires_body=true, binary_body_mode=true
 
 
 # >>>>>>>>>>>>>>> ✅ M ✅ <<<<<<<<<<<<<<

@@ -26,23 +26,23 @@
  * [MITM]
  * hostname = apmgw.hellobike.com
  * [Script]
- * request if ${url} ~= /^https:\/\/apmgw\.hellobike\.com\/metrics/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js") with tag="哈啰 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
- * cron "0-59/5 * * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js") with tag="哈啰签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
+ * request if ${url} ~= /^https:\/\/apmgw\.hellobike\.com\/metrics/i then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hellobike.js") with tag="哈啰 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
+ * cron "0-59/5 * * * *" then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hellobike.js") with tag="哈啰签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
  *
  * ===== Surge =====
  * [MITM]
  * hostname = %APPEND% apmgw.hellobike.com
  * [Script]
- * 哈啰 Cookie = type=http-request,pattern=^https:\/\/apmgw\.hellobike\.com\/metrics,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png
- * 哈啰签到 = type=cron,cronexp=0-59/5 * * * *,timeout=60,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png
+ * 哈啰 Cookie = type=http-request,pattern=^https:\/\/apmgw\.hellobike\.com\/metrics,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hellobike.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png
+ * 哈啰签到 = type=cron,cronexp=0-59/5 * * * *,timeout=60,script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hellobike.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png
  *
  * ===== Quantumult X =====
  * [MITM]
  * hostname = apmgw.hellobike.com
  * [rewrite_local]
- * ^https:\/\/apmgw\.hellobike\.com\/metrics url script-request-header https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js
+ * ^https:\/\/apmgw\.hellobike\.com\/metrics url script-request-header https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hellobike.js
  * [task_local]
- * 0-59/5 * * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js, tag=哈啰签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png, enabled=true
+ * 0-59/5 * * * * https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hellobike.js, tag=哈啰签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png, enabled=true
  *
  * ===== Stash =====
  * cron:
@@ -60,7 +60,7 @@
  *       require-body: false
  * script-providers:
  *   哈啰签到:
- *     url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js
+ *     url: https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hellobike.js
  *     interval: 86400
  */
 

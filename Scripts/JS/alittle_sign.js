@@ -10,15 +10,15 @@
 #!desc = 一点点奶茶（alittleTea+）每日签到、连签奖励核对、自动补签、订阅50积分、分享积分任务；打开小程序「我的/签到」页一次自动抓取 CK
 
 [Script]
-request if ${url} ~= /^https:\/\/crmapi\.alittle-group\.cn\// then script("alittle_sign_loon.js") with tag="一点点奶茶抓CK", requires_body=true
-cron "38 8 * * *" then script("alittle_sign_loon.js") with tag="一点点奶茶签到", timeout=300
+request if ${url} ~= /^https:\/\/crmapi\.alittle-group\.cn\// then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/alittle_sign.js") with tag="一点点奶茶抓CK", requires_body=true
+cron "38 8 * * *" then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/alittle_sign.js") with tag="一点点奶茶签到", timeout=300
 
 [Mitm]
 hostname = crmapi.alittle-group.cn
 
 （旧版 Loon < 3.5.1(983) 把上面 [Script] 两行换成：
-http-request ^https:\/\/crmapi\.alittle-group\.cn\/ script-path=alittle_sign_loon.js, requires-body=true, timeout=20, tag=一点点奶茶抓CK
-cron "38 8 * * *" script-path=alittle_sign_loon.js, timeout=300, tag=一点点奶茶签到, enabled=true ）
+http-request ^https:\/\/crmapi\.alittle-group\.cn\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/alittle_sign.js, requires-body=true, timeout=20, tag=一点点奶茶抓CK
+cron "38 8 * * *" script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/alittle_sign.js, timeout=300, tag=一点点奶茶签到, enabled=true ）
 =====================================================================================
 */
 

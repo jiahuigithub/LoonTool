@@ -16,23 +16,23 @@
  * [MITM]
  * hostname = ccsp-egmas.sf-express.com
  * [Script]
- * request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign/i then script("https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/sfexpress.js") with tag="顺丰速运 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png", requires_body=true
- * cron "45 8 * * *" then script("https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/sfexpress.js") with tag="顺丰速运签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png"
+ * request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign/i then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/sfexpress.js") with tag="顺丰速运 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png", requires_body=true
+ * cron "45 8 * * *" then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/sfexpress.js") with tag="顺丰速运签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png"
  *
  * ===== Surge =====
  * [MITM]
  * hostname = %APPEND% ccsp-egmas.sf-express.com
  * [Script]
- * 顺丰速运 Cookie = type=http-request,pattern=^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign,requires-body=true,max-size=0,script-path=https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/sfexpress.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png
- * 顺丰速运签到 = type=cron,cronexp=45 8 * * *,timeout=60,script-path=https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/sfexpress.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png
+ * 顺丰速运 Cookie = type=http-request,pattern=^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/sfexpress.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png
+ * 顺丰速运签到 = type=cron,cronexp=45 8 * * *,timeout=60,script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/sfexpress.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png
  *
  * ===== Quantumult X =====
  * [MITM]
  * hostname = ccsp-egmas.sf-express.com
  * [rewrite_local]
- * ^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign url script-request-body https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/sfexpress.js
+ * ^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign url script-request-body https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/sfexpress.js
  * [task_local]
- * 45 8 * * * https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/sfexpress.js, tag=顺丰速运签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png, enabled=true
+ * 45 8 * * * https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/sfexpress.js, tag=顺丰速运签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png, enabled=true
  *
  * ===== Stash =====
  * cron:
@@ -50,7 +50,7 @@
  *       require-body: true
  * script-providers:
  *   顺丰速运签到:
- *     url: https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/sfexpress.js
+ *     url: https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/sfexpress.js
  *     interval: 86400
  */
 
