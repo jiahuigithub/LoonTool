@@ -11,8 +11,8 @@
 http-request ^https:\/\/(api\.m|me-api|ms\.jr)\.jd\.com\/(client\.action\?functionId=signBean|user_new\/info\/GetJDUserInfoUnion\?|gw\/generic\/hy\/h5\/m\/appSign\?) script-path=https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js, requires-body=true, timeout=10, tag=获取京东Cookie
 
 # 高德打车签到  m5.amap.com, m5-zb.amap.com
-response if ${url} ~= /^https:\/\/m5(-zb)?\.amap\.com\/ws\/yuece\/openapi\/activity\/current\/query/i then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/amap.js") with tag="高德地图 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/amap.png", requires_body=true
-request if ${url} ~= /^https:\/\/m5(-zb)?\.amap\.com\/ws\/(vip\/marketing-center\/member-card|user\/mileage\/signin\/calendar|member\/growth-value\/auto\/receive)/i then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/amap.js") with tag="高德地图 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/amap.png", requires_body=true
+response if ${url} ~= /^https:\/\/m5(-zb)?\.amap\.com\/ws\/yuece\/openapi\/activity\/current\/query/i then script("https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/amap.js") with tag="高德地图 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/amap.png", requires_body=true
+request if ${url} ~= /^https:\/\/m5(-zb)?\.amap\.com\/ws\/(vip\/marketing-center\/member-card|user\/mileage\/signin\/calendar|member\/growth-value\/auto\/receive)/i then script("https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/amap.js") with tag="高德地图 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/amap.png", requires_body=true
 
 # 建行生活  yunbusiness.ccb.com
 http-request ^https:\/\/yunbusiness\.ccb\.com\/clp_coupon\/txCtrl\?txcode=(A3341A040|A3341A038) script-path=https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/jhsh_checkIn.js, requires-body=true, timeout=10, enabled=true, tag=建行生活CK
@@ -38,7 +38,7 @@ http-response https://h5.youzan.com/wscump/checkin/get_activity_by_yzuid_v2.json
 
 # 哈喽单车 api.hellobike.com
 http-request ^https:\/\/api\.hellobike\.com\/api\?user\.taurus\.pointInfo script-path=https://gist.githubusercontent.com/Sliverkiss/4e0081f7b18a2cea9dbdf13545e60885/raw/d53857028ced29aed98affb5d4a602b2a8bf94cf/hldc.js, requires-body=true, timeout=10, tag=哈啰单车获取token
-request if ${url} ~= /^https:\/\/api\.hellobike\.com\/api\?common\.welfare\./i then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hellobike.js") with tag="哈啰 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
+request if ${url} ~= /^https:\/\/api\.hellobike\.com\/api\?common\.welfare\./i then script("https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/hellobike.js") with tag="哈啰 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
 
 # 蜜雪冰城签到 mxsa.mxbc.net
 http-response ^https:\/\/mxsa\.mxbc\.net\/api\/v1\/customer\/info script-path=https://gist.githubusercontent.com/Sliverkiss/865c82e42a5730bb696f6700ebb94cee/raw/mxbc.js, requires-body=true, timeout=60, tag=蜜雪冰城获取token
@@ -80,7 +80,7 @@ http-request ^https://openapp.fmy90.com/user/base/info script-path=getcookies.js
 # http-request ^https:\/\/moapi\.wps\.cn\/app\/ios\/v1\/app$ script-path=wps.js, requires-body=true, enabled=true, tag=WPS捕获Cookie
 
 # 顺丰速运获取Cookie hostname = ccsp-egmas.sf-express.com
-request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign/i then script("https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/sfexpress.js") with tag="顺丰速运 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png", requires_body=true
+request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign/i then script("https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/sfexpress.js") with tag="顺丰速运 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png", requires_body=true
 
 # 顾家家居 hostname = mc.kukahome.com
 http-request ^https:\/\/mc.kukahome.com\/club-server\/front\/member\/personalCenter script-path=getcookies.js, requires-body=false, timeout=60, enabled=true, tag=顾家家居获取token
@@ -108,10 +108,10 @@ http-response ^https:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/[a-zA-Z]+Login(?:$|\
 http-response ^https:\/\/pos\.meituan\.com\/api\/v1\/crm\/frontend\/campaign\/sign-in\/records-and-incentives(?:\?|$) script-path=https://raw.githubusercontent.com/rational-stars/Loon-Plugin/main/zhouchengzhi/zhouchengzhi.js,tag=周成芝更新凭证,requires-body=true,binary-body-mode=false,timeout=10,enable=true
 
 # 锅圈食汇 获取Cookie hostname = apigw.zzgqsh.com
-http-request ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/GQSH.js, requires-body=false, tag=锅圈凭证捕获, enable=true
+http-request ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) script-path=https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/GQSH.js, requires-body=false, tag=锅圈凭证捕获, enable=true
 
 # 一点点奶茶签到（Loon 版）hostname = crmapi.alittle-group.cn
-http-request ^https:\/\/crmapi\.alittle-group\.cn\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/alittle_sign.js, requires-body=true, timeout=20, tag=一点点奶茶抓CK
+http-request ^https:\/\/crmapi\.alittle-group\.cn\/ script-path=https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/alittle_sign.js, requires-body=true, timeout=20, tag=一点点奶茶抓CK
 
 
 
