@@ -36,9 +36,10 @@ http-request ^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\? script-p
 # Sakura Checkbox｜有赞小程序批量签到工具 h5.youzan.com
 http-response https://h5.youzan.com/wscump/checkin/get_activity_by_yzuid_v2.json.+ script-path=https://gist.githubusercontent.com/Sliverkiss/585daf69a0a6c7243db8993f5394a124/raw/youzan.js, timeout=300, tag=Sakura Checkbox获取token
 
-# 哈喽单车 api.hellobike.com
+# 哈喽单车 apmgw.hellobike.com
 http-request ^https:\/\/api\.hellobike\.com\/api\?user\.taurus\.pointInfo script-path=https://gist.githubusercontent.com/Sliverkiss/4e0081f7b18a2cea9dbdf13545e60885/raw/d53857028ced29aed98affb5d4a602b2a8bf94cf/hldc.js, requires-body=true, timeout=10, tag=哈啰单车获取token
-request if ${url} ~= /^https:\/\/api\.hellobike\.com\/api\?common\.welfare\./i then script("https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/hellobike.js") with tag="哈啰 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
+request if ${url} ~= /^https:\/\/apmgw\.hellobike\.com\/metrics/i then script("https://cdn.jsdelivr.net/gh/jiahuigithub/LoonTool@main/Scripts/JS/hellobike.js") with tag="哈啰 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
+
 
 # 蜜雪冰城签到 mxsa.mxbc.net
 http-response ^https:\/\/mxsa\.mxbc\.net\/api\/v1\/customer\/info script-path=https://gist.githubusercontent.com/Sliverkiss/865c82e42a5730bb696f6700ebb94cee/raw/mxbc.js, requires-body=true, timeout=60, tag=蜜雪冰城获取token
@@ -116,5 +117,5 @@ http-request ^https:\/\/crmapi\.alittle-group\.cn\/ script-path=https://cdn.jsde
 
 
 [MITM]
-hostname = m5.amap.com, m5-zb.amap.com, mall.meituan.com, sweixin.hisense.com, auth.aliyundrive.com, youhui.95516.com, app.bilibili.com, h5.youzan.com, api.m.jd.com, api.hellobike.com, mxsa.mxbc.net, tm-web.pin-dao.cn, popvip.paquapp.com, bbs-api.iqoo.com, xiaodian.miyatech.com, act.you.163.com, ys.shajixueyuan.com, xapi.weimob.com, qiehuang-apig.xiaoyisz.com, plugin.szzbmy.com, mc.kukahome.com, momclub.feihe.com, openapp.fmy90.com, ccsp-egmas.sf-express.com, api.dingdingzn.com, memberapi.ai.ipaiyun.cn, mc.kukahome.com, maicai.api.ddxq.mobi, apapia-sqk-weblogic.manmanbuy.com, personal-act.wps.cn, m.ctrip.com, apigw.zzgqsh.com, crmapi.alittle-group.cn
+hostname = m5.amap.com, m5-zb.amap.com, mall.meituan.com, sweixin.hisense.com, auth.aliyundrive.com, youhui.95516.com, app.bilibili.com, h5.youzan.com, api.m.jd.com, apmgw.hellobike.com, mxsa.mxbc.net, tm-web.pin-dao.cn, popvip.paquapp.com, bbs-api.iqoo.com, xiaodian.miyatech.com, act.you.163.com, ys.shajixueyuan.com, xapi.weimob.com, qiehuang-apig.xiaoyisz.com, plugin.szzbmy.com, mc.kukahome.com, momclub.feihe.com, openapp.fmy90.com, ccsp-egmas.sf-express.com, api.dingdingzn.com, memberapi.ai.ipaiyun.cn, mc.kukahome.com, maicai.api.ddxq.mobi, apapia-sqk-weblogic.manmanbuy.com, personal-act.wps.cn, m.ctrip.com, apigw.zzgqsh.com, crmapi.alittle-group.cn
 

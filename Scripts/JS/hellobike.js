@@ -24,23 +24,23 @@
  *
  * ===== Loon =====
  * [MITM]
- * hostname = api.hellobike.com
+ * hostname = apmgw.hellobike.com
  * [Script]
- * request if ${url} ~= /^https:\/\/api\.hellobike\.com\/api\?common\.welfare\./i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js") with tag="哈啰 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
+ * request if ${url} ~= /^https:\/\/apmgw\.hellobike\.com\/metrics/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js") with tag="哈啰 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
  * cron "0-59/5 * * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js") with tag="哈啰签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png"
  *
  * ===== Surge =====
  * [MITM]
- * hostname = %APPEND% api.hellobike.com
+ * hostname = %APPEND% apmgw.hellobike.com
  * [Script]
- * 哈啰 Cookie = type=http-request,pattern=^https:\/\/api\.hellobike\.com\/api\?common\.welfare\.,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png
+ * 哈啰 Cookie = type=http-request,pattern=^https:\/\/apmgw\.hellobike\.com\/metrics,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png
  * 哈啰签到 = type=cron,cronexp=0-59/5 * * * *,timeout=60,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png
  *
  * ===== Quantumult X =====
  * [MITM]
- * hostname = api.hellobike.com
+ * hostname = apmgw.hellobike.com
  * [rewrite_local]
- * ^https:\/\/api\.hellobike\.com\/api\?common\.welfare\. url script-request-header https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js
+ * ^https:\/\/apmgw\.hellobike\.com\/metrics url script-request-header https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js
  * [task_local]
  * 0-59/5 * * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js, tag=哈啰签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/hellobike.png, enabled=true
  *
@@ -54,7 +54,7 @@
  *   mitm:
  *     - "api.hellobike.com"
  *   script:
- *     - match: ^https:\/\/api\.hellobike\.com\/api\?common\.welfare\.
+ *     - match: ^https:\/\/apmgw\.hellobike\.com\/metrics
  *       name: 哈啰 Cookie
  *       type: request
  *       require-body: false
@@ -190,11 +190,10 @@ function normalizeState(old) {
 function getCookie() {
     $.log(`[INFO] 抓取钩子触发 ${$request.url}`);
     const h = $request.headers || {};
-    const tokenHeader = getHeader(h, "token");
     const info = parseAuthCookie(getHeader(h, "cookie"));
-    const token = tokenHeader || info.token;
+    const token = info.token|| "";
     if (!token) {
-        $.log("[WARN] 请求头里没有 token,跳过");
+        $.log("[WARN] Cookie里没有 token,跳过");
         return;
     }
     const mobile = info.mobile || "";
