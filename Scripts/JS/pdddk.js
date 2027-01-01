@@ -4,10 +4,10 @@
 @Author：TG@ZenMoFiShi
 @Version：1.2.0-loon
 [Script]
-http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
-http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
-http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
-cron "18 8 * * *" script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, tag=拼多多打卡, timeout=300
+http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
+cron "18 8 * * *" script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/pdddk.js, tag=拼多多打卡, timeout=300
 
 [MITM]
 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com

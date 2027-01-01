@@ -118,9 +118,9 @@ http-request ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/.* scrip
 http-response ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/auth\/.* script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hlyl.js, requires-body=true, tag=活力伊利-CK, timeout=30
 
 # 拼多多打卡 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
-http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
-http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
-http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
+http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
 
 
 
