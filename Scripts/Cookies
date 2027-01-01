@@ -117,7 +117,13 @@ http-request ^https:\/\/crmapi\.alittle-group\.cn\/ script-path=https://raw.gith
 http-request ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/.* script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hlyl.js, requires-body=false, tag=活力伊利-CK, timeout=30
 http-response ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/auth\/.* script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hlyl.js, requires-body=true, tag=活力伊利-CK, timeout=30
 
+# 拼多多打卡 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
+http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/pdddk.js, requires-body=false, tag=拼多多打卡-CK, timeout=30
+
+
 
 [MITM]
-hostname = m5.amap.com, m5-zb.amap.com, mall.meituan.com, sweixin.hisense.com, auth.aliyundrive.com, youhui.95516.com, app.bilibili.com, h5.youzan.com, api.m.jd.com, apmgw.hellobike.com, mxsa.mxbc.net, tm-web.pin-dao.cn, popvip.paquapp.com, bbs-api.iqoo.com, xiaodian.miyatech.com, act.you.163.com, ys.shajixueyuan.com, xapi.weimob.com, qiehuang-apig.xiaoyisz.com, plugin.szzbmy.com, mc.kukahome.com, momclub.feihe.com, openapp.fmy90.com, ccsp-egmas.sf-express.com, api.dingdingzn.com, memberapi.ai.ipaiyun.cn, mc.kukahome.com, maicai.api.ddxq.mobi, apapia-sqk-weblogic.manmanbuy.com, personal-act.wps.cn, m.ctrip.com, apigw.zzgqsh.com, crmapi.alittle-group.cn, msmarket.msx.digitalyili.com
+hostname = m5.amap.com, m5-zb.amap.com, mall.meituan.com, sweixin.hisense.com, auth.aliyundrive.com, youhui.95516.com, app.bilibili.com, h5.youzan.com, api.m.jd.com, apmgw.hellobike.com, mxsa.mxbc.net, tm-web.pin-dao.cn, popvip.paquapp.com, bbs-api.iqoo.com, xiaodian.miyatech.com, act.you.163.com, ys.shajixueyuan.com, xapi.weimob.com, qiehuang-apig.xiaoyisz.com, plugin.szzbmy.com, mc.kukahome.com, momclub.feihe.com, openapp.fmy90.com, ccsp-egmas.sf-express.com, api.dingdingzn.com, memberapi.ai.ipaiyun.cn, mc.kukahome.com, maicai.api.ddxq.mobi, apapia-sqk-weblogic.manmanbuy.com, personal-act.wps.cn, m.ctrip.com, apigw.zzgqsh.com, crmapi.alittle-group.cn, msmarket.msx.digitalyili.com,m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
 

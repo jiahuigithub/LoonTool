@@ -5,8 +5,8 @@
 @Version：1.0.0-loon
 @Desc：微信「伊利之家」小程序每日签到，按北京时间复查签到记录，显示日签和连签奖励、本月签到天数、积分与成长值。首次使用或登录失效时，开启重写和 MitM 后打开小程序首页。登录态保存在本机，脚本不能独立续期。
 [Script]
-http-request ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/.* script-path=LOCAL_PATH/hlyl_loon.js, requires-body=false, tag=活力伊利-CK, timeout=30
-http-response ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/auth\/.* script-path=LOCAL_PATH/hlyl_loon.js, requires-body=true, tag=活力伊利-CK, timeout=30
+http-request ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/.* script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hlyl.js, requires-body=false, tag=活力伊利-CK, timeout=30
+http-response ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/auth\/.* script-path=https://raw.githubusercontent.com/jiahuigithub/LoonTool/main/Scripts/JS/hlyl.js, requires-body=true, tag=活力伊利-CK, timeout=30
 cron "23 8 * * *" script-path=LOCAL_PATH/hlyl_loon.js, tag=活力伊利签到, timeout=300
 
 [MITM]
