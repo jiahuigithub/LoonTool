@@ -68,13 +68,18 @@ http-response ^https:\/\/xapi\.weimob\.com\/api3\/onecrm\/user\/center\/usercent
 
 # 自用
 # 爷爷不泡茶获取cookie hostname = webapi.qmai.cn
-http-request ^https://webapi.qmai.cn/web/catering/crm/points-info$ script-path=getcookies.js, timeout=60, enabled=true, tag=爷爷不泡茶获取cookie
+http-request ^https:\/\/webapi.qmai.cn\/web\/catering\/crm\/points-info$ script-path=getcookies.js, timeout=60, enabled=true, tag=爷爷不泡茶获取cookie
 
 # 星妈会 hostname = momclub.feihe.com
 http-request ^https:\/\/momclub.feihe.com\/capis\/c\/user\/memberInfo$ script-path=getcookies.js, timeout=60, enabled=true, tag=星妈会获取cookie
 
-# 飞蚂蚁旧衣回收 hostname = openapp.fmy90.com:443
-http-request ^https://openapp.fmy90.com/user/base/info script-path=getcookies.js, timeout=60, enabled=true, tag=飞蚂蚁旧衣回收获取cookie
+# 飞蚂蚁旧衣回收 hostname = openapp.fmy90.com
+http-request ^https:\/\/openapp.fmy90.com\/user\/base\/info script-path=getcookies.js, timeout=60, enabled=true, tag=飞蚂蚁旧衣回收获取cookie
+
+# 飞鹤 hostname = www.feihevip.com
+http-request ^https:\/\/www.feihevip.com\/api\/starMember\/getMemberInfo script-path=getcookies.js, timeout=60, enabled=true, tag=飞鹤获取cookie
+
+
 
 # WPS每日签到会员捕获Cookie hostname = moapi.wps.cn
 # http-request ^https:\/\/moapi\.wps\.cn\/app\/ios\/v1\/app$ script-path=wps.js, requires-body=true, enabled=true, tag=WPS捕获Cookie
@@ -125,5 +130,5 @@ http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubu
 
 
 [MITM]
-hostname = m5.amap.com, m5-zb.amap.com, mall.meituan.com, sweixin.hisense.com, auth.aliyundrive.com, youhui.95516.com, app.bilibili.com, h5.youzan.com, api.m.jd.com, apmgw.hellobike.com, mxsa.mxbc.net, tm-web.pin-dao.cn, popvip.paquapp.com, bbs-api.iqoo.com, xiaodian.miyatech.com, act.you.163.com, ys.shajixueyuan.com, xapi.weimob.com, qiehuang-apig.xiaoyisz.com, plugin.szzbmy.com, mc.kukahome.com, momclub.feihe.com, openapp.fmy90.com, ccsp-egmas.sf-express.com, api.dingdingzn.com, memberapi.ai.ipaiyun.cn, mc.kukahome.com, maicai.api.ddxq.mobi, apapia-sqk-weblogic.manmanbuy.com, personal-act.wps.cn, m.ctrip.com, apigw.zzgqsh.com, crmapi.alittle-group.cn, msmarket.msx.digitalyili.com,m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
+hostname = m5.amap.com, m5-zb.amap.com, mall.meituan.com, sweixin.hisense.com, auth.aliyundrive.com, youhui.95516.com, app.bilibili.com, h5.youzan.com, api.m.jd.com, apmgw.hellobike.com, mxsa.mxbc.net, tm-web.pin-dao.cn, popvip.paquapp.com, bbs-api.iqoo.com, xiaodian.miyatech.com, act.you.163.com, ys.shajixueyuan.com, xapi.weimob.com, qiehuang-apig.xiaoyisz.com, plugin.szzbmy.com, mc.kukahome.com, momclub.feihe.com, openapp.fmy90.com, www.feihevip.com, ccsp-egmas.sf-express.com, api.dingdingzn.com, memberapi.ai.ipaiyun.cn, mc.kukahome.com, maicai.api.ddxq.mobi, apapia-sqk-weblogic.manmanbuy.com, personal-act.wps.cn, m.ctrip.com, apigw.zzgqsh.com, crmapi.alittle-group.cn, msmarket.msx.digitalyili.com,m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
 
